@@ -1,779 +1,331 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haoyi Duan</title>
+<meta name="author" content="Haoyi Duan">
+<meta name="description" content="Haoyi Duan is a Ph.D. student in Computer Science at Princeton University, working on world models and video generation.">
+<link rel="icon" type="image/svg+xml" href="images/favicon/princeton.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon/princeton-32.png">
+<link rel="apple-touch-icon" href="images/favicon/princeton-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<!-- Chinese name only: Google Fonts subsets Noto Serif SC to these 3 glyphs (a few KB) -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500&text=%E6%AE%B5%E7%9A%9E%E4%B8%80&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<style>
+  :root {
+    --bg: #fdfdfc; --fg: #1d1d1f; --muted: #6e6e73; --line: #e8e8e6;
+    --accent: #b509ac; /* original site purple (light) */ --tag: #f2f2f0; --hl: #c2410c;
+    /* Fonts & sizes follow linzhanmou.com */
+    --font-serif: "Source Serif 4", "Georgia Pro", Georgia, serif;          /* body */
+    --font-display: "Fraunces", "Source Serif 4", Georgia, serif;           /* name + section headers */
+    --font-title: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; /* paper titles */
+    --text-xs: 0.875rem;   /* 14px  footer */
+    --text-sm: 0.9375rem;  /* 15px  email, captions, nav */
+    --text-base: 1rem;     /* 16px  publication metadata */
+    --text-lg: 1.125rem;   /* 18px  body */
+    --text-xl: 1.125rem;   /* 18px  paper titles */
+    --text-h2: 1.7rem;     /* 27px  section headers */
+    --text-h1: 2.25rem;    /* 36px  name */
+  }
+  [data-theme="dark"] {
+    --bg: #141416; --fg: #ececec; --muted: #9a9aa0; --line: #2a2a2e;
+    --accent: #2698ba; /* original site blue (dark) */ --tag: #222226; --hl: #fb923c;
+  }
+  * { box-sizing: border-box; }
+  /* while switching theme, every colour fades over 0.5s like the original site (theme.css --transition-time) */
+  html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+    transition: background-color .5s ease, color .5s ease, border-color .5s ease, box-shadow .5s ease, fill .5s ease !important;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: var(--font-serif); font-size: var(--text-lg); line-height: 1.6;
+    font-optical-sizing: auto; font-variant-numeric: lining-nums; transition: background-color .5s, color .5s; /* 0.5s, as the original theme.css */
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  /* Page width matches Bootstrap 4 .container (same as linzhanmou.com) */
+  .wrap { width: 100%; margin: 0 auto; padding: 0 15px; }
+  @media (min-width: 576px)  { .wrap { max-width: 540px; } }
+  @media (min-width: 768px)  { .wrap { max-width: 720px; } }
+  @media (min-width: 992px)  { .wrap { max-width: 960px; } }
+  @media (min-width: 1200px) { .wrap { max-width: 1140px; } }
 
-    <title>Haoyi Duan</title>
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent);
+        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; height: 56px; gap: 22px; font-size: var(--text-sm); font-weight: 600; }
+  nav .brand { display: flex; align-items: center; font-family: var(--font-display); font-size: 1.0625rem;
+               letter-spacing: -.01em; color: var(--fg); margin-right: auto; }
+  nav .brand img { height: 1.4rem; width: auto; margin-right: .5rem; } /* same as reference .brand-link img */
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--fg); text-decoration: none; }
+  #theme { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 15px; }
 
-    <meta name="author" content="Haoyi Duan">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Haoyi Duan is a graduate student at the department of Electrical Engineering of Stanford University.">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous">
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <link rel="icon" type="image/svg+xml" href="images/favicon/princeton.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/princeton-32.png">
-    <link rel="apple-touch-icon" href="images/favicon/princeton-180.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/css/mdb.min.css" integrity="sha256-jpjYvU3G3N6nrrBwXJoVEYI/0zw8htfFnhT9ljN3JJw=" crossorigin="anonymous">
-    <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" type="text/css" href="assets/css/stylesheet.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/themify-icons@0.1.2/css/themify-icons.css">
-    <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap">
-    <link rel="stylesheet" href="assets/css/theme.css">
+  header { display: flex; gap: 36px; align-items: center; padding: 56px 0 24px; }
+  /* two photos cross-fading every 7s */
+  .avatar { position: relative; width: 168px; height: 168px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--tag); }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%;
+                opacity: 0; transition: opacity 1.6s ease; }
+  .avatar img.on { opacity: 1; }
+  h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; text-wrap: balance; }
+  h1 { font-size: var(--text-h1); margin: 0 0 4px; letter-spacing: -.025em; }
+  h1 .cn {
+    font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    font-weight: 500; font-size: .6em; letter-spacing: .12em; color: var(--muted);
+    white-space: nowrap; position: relative; top: -.12em; /* optically centre on the Latin cap height */
+  }
+  h1 .cn::before {           /* hairline divider between the two names */
+    content: ""; display: inline-block; width: 1px; height: .9em; background: var(--line);
+    margin: 0 .55em 0 .6em; vertical-align: -.08em;
+  }
+  .role { color: var(--muted); margin: 0 0 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: var(--text-sm); }
+  .links a { color: var(--fg); }
+  .links i { margin-right: 5px; color: var(--muted); }
+  /* CV: no file, just a note on hover / focus / tap */
+  .cv { position: relative; color: var(--fg); cursor: help; background: none; border: 0; padding: 0; font: inherit; }
+  .cv .tip {
+    position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translate(-50%, 4px);
+    width: max-content; max-width: 260px; padding: 8px 12px; border-radius: 5px;   /* same box as the BibTeX <pre> */
+    background: var(--tag); color: var(--fg); font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-align: left; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s, transform .15s; z-index: 5;
+  }
+  .cv .tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px;
+                    border: 5px solid transparent; border-top-color: var(--tag); }
+  .cv:hover .tip, .cv:focus-visible .tip, .cv.show .tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .email { font-size: var(--text-sm); color: var(--muted); margin-top: 10px; }
 
-    <!-- Default Statcounter code for Homepage
-    https://haoyi-duan.github.io -->
-    <script type="text/javascript">
-      var sc_project=13109255; 
-      var sc_invisible=1; 
-      var sc_security="6de58e92"; 
-      </script>
-      <script type="text/javascript"
-      src="https://www.statcounter.com/counter/counter.js"
-      async></script>
-      <noscript><div class="statcounter"><a title="Web Analytics"
-      href="https://statcounter.com/" target="_blank"><img
-      class="statcounter"
-      src="https://c.statcounter.com/13109255/0/6de58e92/1/"
-      alt="Web Analytics"
-      referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
-      <!-- End of Statcounter Code -->
-      </head>
+  section { padding: 28px 0; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; }
+  h2 { font-size: var(--text-h2); margin: 0 0 18px; letter-spacing: -.015em; }
+  .note { color: var(--muted); font-size: var(--text-sm); margin: -12px 0 18px; }
 
-  <body class="fixed-top-nav">
+  /* Selected / All switch */
+  .pubhead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+  /* "Selected / All" text switch, as on linzhanmou.com (.pub-filter) */
+  .seg { font-size: var(--text-base); white-space: nowrap; }
+  .seg button { appearance: none; margin: 0; padding: 0; border: 0; background: none; font: inherit; line-height: 1;
+                color: var(--muted); cursor: pointer; }
+  .seg button:hover { color: var(--accent); }
+  .seg button[aria-pressed="true"] { color: var(--fg); font-weight: 600; }
+  .seg button:focus:not(:focus-visible) { outline: none; }
+  .seg .sep { margin: 0 .4em; color: var(--muted); opacity: .7; }
 
-    <header>
-      <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top navbar-custom" role="navigation">
-          <div class="container">
-              <button class="navbar-toggler collapsed ml-auto" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                  <span class="sr-only">Toggle navigation</span>
-                  <span class="icon-bar top-bar"></span>
-                  <span class="icon-bar middle-bar"></span>
-                  <span class="icon-bar bottom-bar"></span>
-              </button>
-              <div class="collapse navbar-collapse text-right" id="navbarNav">
-                  <ul class="navbar-nav ml-auto flex-nowrap">
-                      <li class="nav-item active">
-                          <a class="nav-link" href="#home-section">
-                              Home
-                              <!-- Home <span class="sr-only">(current)</span> -->
-                          </a>
-                      </li>
-                      <li class="nav-item ">
-                          <a class="nav-link" href="publications.html">Publications </a>
-                      </li>
-                      <li class="nav-item ">
-                        <a class="nav-link" href="projects.html">Projects</a>
-                      </li>   
-                      <!-- <li class="nav-item ">
-                          <a class="nav-link" href="data/CV_2024.pdf" target="_blank">CV </a>
-                      </li> -->
+  /* All view: compact text list grouped by year */
+  /* year divider: "2026 ───────────" */
+  .group { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-weight: 600;
+           font-size: 1.125rem; color: var(--muted); margin: 30px 0 4px; font-variant-numeric: lining-nums; }
+  .group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .group:first-child { margin-top: 6px; }
+  .item { padding: 10px 0; border-top: 1px solid var(--line); }
+  .group + .item { border-top: 0; }
+  .item .title { font-family: var(--font-title); font-weight: 600; line-height: 1.4; }
+  .item .authors { font-size: 0.975rem; line-height: 1.5; color: var(--muted); }
+  .item .authors .me, .pub .authors .me { color: var(--fg); }
+  .item .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: var(--text-sm); color: var(--muted); margin-top: 2px; }
+  .item .meta .v { font-weight: 600; color: var(--fg); }
+  .item .meta a { color: var(--fg); }
+  .item .meta a::before { content: "["; color: var(--muted); }
+  .item .meta a::after { content: "]"; color: var(--muted); }
+  .item .meta a:hover { color: var(--accent); text-decoration: none; }
+  .au-more { font: inherit; border: 0; background: none; padding: 0; color: var(--muted); cursor: pointer;
+             text-decoration: underline dotted; text-underline-offset: 3px; }
+  .au-more:hover { color: var(--accent); }
 
-                      <li class="nav-item ">
-                        <div class="theme-switcher">
-                          <i id="theme-toggle" class="fas fa-moon"></i>
-                      </div>
-                      </li>
+  /* thumbnail : text = 40% : 60%, same as the original index.html (td width:40%) */
+  /* thumbnail : text = 3 : 9 and media styling, as on linzhanmou.com (.pub-row / .pub-thumbnail):
+     top-aligned, media at its own aspect ratio, thin border + soft shadow, lifts on hover */
+  .pub { display: grid; grid-template-columns: 1fr 3fr; align-items: start; gap: 30px; padding: 0; margin-bottom: 2.6em; }
+  .pub .thumb { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px;
+                background: var(--tag); box-shadow: 0 1px 2px rgba(20,20,19,.05), 0 4px 14px rgba(20,20,19,.09);
+                transition: transform .25s ease, box-shadow .25s ease; }
+  [data-theme="dark"] .pub .thumb { box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.45); }
+  @media (hover: hover) and (pointer: fine) {
+    .pub .thumb:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(20,20,19,.06), 0 14px 30px rgba(20,20,19,.12); }
+  }
+  .pub .title { font-family: var(--font-title); font-size: var(--text-xl); font-weight: 600; line-height: 1.4; margin: 4px 0; }
+  .pub .authors { font-size: 0.975rem; line-height: 1.5; color: var(--muted); }
+  .pub .authors a { color: var(--muted); }
+  .pub .authors .me { color: var(--fg); }
+  .pub .venue { font-size: var(--text-base); font-weight: 600; margin: 4px 0 10px; }
+  .award { font-weight: 600; color: var(--hl); }
+  .pub .desc { font-size: var(--text-base); color: var(--muted); margin: -4px 0 8px; }
+  /* [Paper] [Website] [X] [Code] [Bibtex] — brackets muted, labels darker, orange on hover */
+  .pub .actions { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: var(--text-base); color: var(--muted); }
+  .pub .actions a, .pub .actions button {
+    font: inherit; padding: 0; border: 0; background: none; cursor: pointer; color: var(--fg); text-decoration: none;
+  }
+  .pub .actions a::before, .pub .actions button::before { content: "["; color: var(--muted); }
+  .pub .actions a::after, .pub .actions button::after { content: "]"; color: var(--muted); }
+  .pub .actions a:hover, .pub .actions button:hover { color: var(--accent); text-decoration: none; }
+  .pub .actions .stars::before, .pub .actions .stars::after { content: none; }
+  .pub .actions .stars img { display: block; }
+  /* BibTeX opens inside the text column, right under the links */
+  .pub pre { display: none; margin: 8px 0 0; padding: 8px 12px; border-radius: 5px; background: var(--tag);
+             font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-x: auto; }
+  .pub pre.open { display: block; }
 
-                  </ul>
-              </div>
-          </div>
-      </nav>
-      <progress id="progress" value="0">
-          <div class="progress-container">
-              <span class="progress-bar"></span>
-          </div>
-      </progress>
+  /* Experience, as on linzhanmou.com: fixed logo box so the text columns line up */
+  .exp-list { display: flex; flex-direction: column; } /* one entry per row */
+  .exp-item { display: flex; align-items: center; gap: 1rem; padding: 12px 0; }
+  .exp-logo { height: 60px; width: 107px; object-fit: contain; flex-shrink: 0; }
+  .exp-logo.dark { display: none; }
+  [data-theme="dark"] .exp-logo.has-dark { display: none; }
+  [data-theme="dark"] .exp-logo.dark { display: block; }
+  .exp-body { flex: 1; min-width: 0; }
+  .exp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 2px; }
+  .exp-when { font-size: var(--text-sm); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .exp-meta { font-size: var(--text-base); color: var(--muted); }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; }
+  .row .when { color: var(--muted); font-size: var(--text-sm); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .row .sub { color: var(--muted); font-size: var(--text-sm); }
+  footer { color: var(--muted); font-size: var(--text-xs); padding: 32px 0 48px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 767px) {
+    header { flex-direction: column; text-align: center; gap: 20px; }
+    .links { justify-content: center; }
+    .exp-top { flex-direction: column; gap: 0; }
+    .pub { grid-template-columns: 1fr; }
+    nav .wrap a:not(.brand) { display: none; }
+  }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#"><img src="images/favicon/princeton.svg" alt="" aria-hidden="true">Haoyi Duan</a>
+  <a href="#">Home</a><a href="#pubs">Publications</a><a href="#experience">Experience</a>
+  <button id="theme" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+</div></nav>
+
+<main class="wrap">
+  <header>
+    <div class="avatar" id="photo" role="img" aria-label="Photo of Haoyi Duan"></div>
+    <div>
+      <h1><span id="name"></span><span class="cn" id="cname"></span></h1>
+      <p class="role" id="role"></p>
+      <div class="links" id="links"></div>
+      <div class="email" id="email"></div>
+    </div>
   </header>
 
-    <div id="home-section" class="content-container">
-      <div id="profile-cover" class="cover shallow-bg img-responsive">
+  <section><p id="bio"></p></section>
+
+  <section id="pubs">
+    <div class="pubhead">
+      <h2>Publications</h2>
+      <div class="seg" role="group" aria-label="Show papers">
+        <button type="button" data-view="selected" aria-pressed="true">Selected</button><span class="sep" aria-hidden="true">/</span><button type="button" data-view="all" aria-pressed="false">All</button><span class="sep" aria-hidden="true">/</span><button type="button" data-view="topic" aria-pressed="false">Topic</button>
       </div>
-      <table style="width:100%;max-width:850px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-        <tbody>
-        <tr style="padding:0px">
-        <td style="padding:0px;">
-          <div class="other-content">
-          <table class="bordered-section" style="width:70%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr style="padding:0px">
-              <td style="padding:2.5%;width:63%;vertical-align:middle;">
-                <p style="text-align: center;">
-                  <span class="name">Haoyi Duan</span>&nbsp;<span class="cname">「段皞一」</span>
-                </p>
-                <p style="text-align: center;">
-                  Email: haoyiduan [at] princeton [dot] edu
-                </p>
-                <p style="text-align:center">
-                  <div class="social-media">
-                    <a href="https://scholar.google.com/citations?user=zGkZW-UAAAAJ" target="_blank" target="_blank" class="icon-button facebook">
-                      <i class="ai ai-google-scholar-square icon-github"></i>
-                      <span></span>
-                    </a>
-                    <a href="https://github.com/haoyi-duan" target="_blank" class="icon-button github">
-                        <i class="fa fa-github icon-github"></i>
-                        <span></span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/haoyi-duan-a07576291/" target="_blank" class="icon-button linkedin">
-                      <i class="fa fa-linkedin icon-linkedin"></i>
-                      <span></span>
-                    </a>
-                    <a href="https://twitter.com/HaoyiDuan/" target="_blank" class="icon-button twitter">
-                        <i class="fa fa-x-twitter icon-twitter"></i>
-                        <span></span>
-                    </a>
-                    <!-- <a href="data/CV_2024.pdf" target="_blank" class="icon-button cv">
-                      <i class="fa fa-file-text icon-cv"></i>
-                      <span></span>
-                    </a> -->
-                  </div>
-                </p>
-              </td>
-              <td style="padding:2.5%;width:100%;max-width:100%;">
-                <div class="slideshow-container" style="padding:2.5%; width:100%; max-width:100%">
-                  <div class="mySlides fade">
-                    <a><img src="images/profile1.jpg" style="width:100%; object-fit: cover;" alt="Profile Photo 1" class="hoverZoomLink"></a>
-                  </div>
-                  <div class="mySlides fade">
-                    <a><img src="images/profile2.jpg" style="width:100%; object-fit: cover;" alt="Profile Photo 2" class="hoverZoomLink"></a>
-                  </div>
-                  <div class="mySlides fade">
-                    <a><img src="images/profile3.jpg" style="width:100%; object-fit: cover;" alt="Profile Photo 3" class="hoverZoomLink"></a>
-                  </div>
-                  <div class="mySlides fade">
-                    <a><img src="images/profile4.jpg" style="width:100%; object-fit: cover;" alt="Profile Photo 4" class="hoverZoomLink"></a>
-                  </div>
-                  <div class="mySlides fade">
-                    <a><img src="images/profile5.jpg" style="width:100%; object-fit: cover;" alt="Profile Photo 5" class="hoverZoomLink"></a>
-                  </div>
-                  <div class="mySlides fade">
-                    <a><img src="images/profile6.jpg" style="width:100%; object-fit: cover;" alt="Profile Photo 6" class="hoverZoomLink"></a>
-                  </div>
-                </div>
-              </td>
-            </tr>
-        </tbody></table>
-      </tbody></table>
     </div>
-    
-    <table class="rest-section" style="width:100%;max-width:850px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-      <tbody>
-          <tr style="padding:0px">
-          <td style="padding:0px;">
+    <p class="note">* indicates equal contribution · Full list on <a id="scholar" target="_blank">Google Scholar</a></p>
+    <div id="publist"></div>
+    <div id="puball" hidden></div>
+    <div id="pubtopic" hidden></div>
+  </section>
 
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-            <td style="padding:20px;width:100%;vertical-align:middle">
-              <h2>About 🔬</h2>
-              <!-- <p>I'm a Master's student in Department of Electrical Engineering at <a href="https://www.stanford.edu/" target="_blank">Stanford University</a>. I am a Research Assistant at the <a href="https://svl.stanford.edu/" target="_blank">Stanford Vision and Learning Lab</a> and advised by <a href="https://jiajunwu.com/" target="_blank">Prof. Jiajun Wu</a>. Previously, I obtained my bachelor's degree in Computer Science from <a href="https://www.zju.edu.cn/english/" target="_blank">Zhejiang University</a>, with an honors degree from <a href="http://ckc.zju.edu.cn/ckcen/wbout/list.htm" target="_blank">Chu Kochen Honors College</a>,
-                where I worked on multi-modal learning, advised by <a href="https://scholar.google.com.hk/citations?user=IIoFY90AAAAJ" target="_blank">Prof. Zhou Zhao</a>.
-              </p> -->
-              <p>I am a Ph.D. student in Computer Science at <a href="https://www.princeton.edu/" target="_blank">Princeton University</a>, supported by the <a href="https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships/gordon-wu-fellowship" target="_blank">Gordon Wu Fellowship</a>. I received my M.S. in Electrical Engineering from <a href="https://www.stanford.edu/" target="_blank">Stanford University</a> where I was a Research Assistant at the <a href="https://svl.stanford.edu/" target="_blank">Stanford Vision and Learning Lab</a> advised by <a href="https://jiajunwu.com/" target="_blank">Prof. Jiajun Wu</a>. Previously, I earned my bachelor's degree in Computer Science from <a href="https://www.zju.edu.cn/english/" target="_blank">Zhejiang University</a>, with an honors degree from <a href="http://ckc.zju.edu.cn/ckcen/wbout/list.htm" target="_blank">Chu Kochen Honors College</a>.
-              </p>
-            </td>
-          </tr>
-        </tbody></table>
-        <div id="publication-section" class="content-container">
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <tr>
-              <td style="padding:20px;width:100%;vertical-align:middle">
-                <h2>Selected Publications 📖</h2>
-                <p>
-                  (* indicates equal contribution.)
-                </p>
-              </td>
-            </tr>
-          </tbody></table>
-          <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            
+  <section id="experience"><h2>Experience</h2><div class="exp-list" id="explist"></div></section>
 
-            <tr onmouseout="regnerf_stop()" onmouseover="regnerf_start()">
-              <script type="text/javascript">
-                function mnb_abs_ctrlvi() {
-                  old = document.getElementById('mnb-abs-ctrlvi').style.display
-                  console.log(old)
-                  if(old == "none") {
-                    document.getElementById('mnb-abs-ctrlvi').style.display = "block"
-                  } else {
-                    document.getElementById('mnb-abs-ctrlvi').style.display = "none"
-                  }
-                }
-                document.getElementById('mnb-abs-ctrlvi').style.display = "none"
-              </script>
+  <section id="teaching"><h2>Teaching</h2><div id="teachlist"></div></section>
 
-              <style>
-                /* Apply the shadow and background color on hover for the entire row */
-                tr.hoverable-row:hover {
-                  box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.4);  /* Light shadow only on the edges */
-                  transition: background-color 0.3s, box-shadow 0.3s;  /* Smooth transition */
-                }
-              </style>
-              <tr class="hoverable-row">
-              <td style="width:40%;vertical-align:middle">
-                <video  width=100% height=auto style="bject-fit:cover;border-radius:5px;" muted autoplay loop playsinline>
-                <source src="images/ctrlvi.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-                </video>
-              </td>
-              <td class="caption" style="text-align:left;padding:20px;width:75%;vertical-align:top">
-                  <span class="papertitle">Ctrl-VI: Controllable Video Synthesis via Variational Inference</span>
-                <br>
-                <strong>Haoyi Duan*</strong>,
-                <a href="https://cs.stanford.edu/~yzzhang/" target="_blank">Yunzhi Zhang*</a>,
-                <a href="https://yilundu.github.io/" target="_blank">Yilun Du</a>,
-                <a href="https://jiajunwu.com/" target="_blank">Jiajun Wu</a>
-                <br>
-                <em>arXiv Preprint 2025</em><br>
-                <br>
-                <a href="https://arxiv.org/pdf/2510.07670" target="_blank">[Paper]</a>
-                <a href="https://video-synthesis-variational.github.io/" target="_blank">[Website]</a>
-                <a href="https://x.com/zhang_yunzhi/status/1978995191718564312" target="_blank">[<i class="fab fa-x-twitter"></i>]</a>
-                <a onclick="mnb_abs_ctrlvi()">[Bibtex]</a>
-                <p></p>
-                <!-- <p>Regularizing unseen views during optimization enables view synthesis from as few as 3 input images.</p> -->
-                <div class="bibtex" style="border-radius: 5px;">
-                  <div class="bibtex_text" style="display:none;font-size: 14px" id="mnb-abs-ctrlvi">
-                    
+  <section id="misc">
+    <h2>Academic Service</h2>
+    <p style="margin:0 0 28px"><span class="sub" style="color:var(--muted)">Conference Reviewer:</span> <span id="service"></span></p>
+    <h2>Honors &amp; Awards</h2><div id="awardlist"></div>
+  </section>
+</main>
+<footer class="wrap">© 2026 Haoyi Duan · Last updated December 2026</footer>
 
-                    @article{duan2025controllable,
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp title={Ctrl-VI: Controllable Video Synthesis via Variational Inference},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp author={Duan, Haoyi and Zhang, Yunzhi and Du, Yilun and Wu, Jiajun},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp journal={arXiv preprint arXiv:2510.07670},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp year={2025}
-                      <br>
-                    }
-                  </div>
-                </div>
-              </td>
-            </tr> 
-          </tr>
-
-            <tr onmouseout="regnerf_stop()" onmouseover="regnerf_start()">
-              <script type="text/javascript">
-                function mnb_abs_ws() {
-                  old = document.getElementById('mnb-abs-worldscore').style.display
-                  console.log(old)
-                  if(old == "none") {
-                    document.getElementById('mnb-abs-worldscore').style.display = "block"
-                  } else {
-                    document.getElementById('mnb-abs-worldscore').style.display = "none"
-                  }
-                }
-                document.getElementById('mnb-abs-worldscore').style.display = "none"
-              </script>
-
-              <style>
-                /* Apply the shadow and background color on hover for the entire row */
-                tr.hoverable-row:hover {
-                  box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.4);  /* Light shadow only on the edges */
-                  transition: background-color 0.3s, box-shadow 0.3s;  /* Smooth transition */
-                }
-              </style>
-              <tr class="hoverable-row">
-              <td style="width:40%;vertical-align:middle">
-                <video  width=100% height=auto style="bject-fit:cover;border-radius:5px;" muted autoplay loop playsinline>
-                <source src="images/worldscore.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-                </video>
-              </td>
-              <td class="caption" style="text-align:left;padding:20px;width:75%;vertical-align:top">
-                  <span class="papertitle">WorldScore: A Unified Evaluation Benchmark for World Generation</span>
-                <br>
-                <strong>Haoyi Duan*</strong>,
-                <a href="https://kovenyu.com/" target="_blank">Hong-Xing "Koven" Yu*</a>,
-                <a href="https://www.linkedin.com/in/sirui-c-6492a0232/" target="_blank">Sirui Chen</a>,
-                <br>
-                <a href="https://profiles.stanford.edu/fei-fei-li" target="_blank">Li Fei-Fei</a>,
-                <a href="https://jiajunwu.com/" target="_blank">Jiajun Wu</a>
-                <br>
-                <em>ICCV 2025 </em><br>
-                <em>WorldModelBench CVPR 2025 <strong><span style="color: red;">(Oral Presentation)</span></strong></em>
-                <br>
-                <a href="https://arxiv.org/pdf/2504.00983" target="_blank">[Paper]</a>
-                <a href="https://haoyi-duan.github.io/WorldScore/" target="_blank">[Website]</a>
-                <a href="https://x.com/Koven_Yu/status/1909313273100710393" target="_blank">[<i class="fab fa-x-twitter"></i>]</a>
-
-
-                <a href="https://github.com/haoyi-duan/WorldScore" target="_blank">[Code]</a>
-                <a onclick="mnb_abs_ws()">[Bibtex]</a>
-                <a href="https://github.com/haoyi-duan/WorldScore/stargazers" target="_blank">
-                  <img src="https://img.shields.io/github/stars/haoyi-duan/WorldScore?style=social&amp;label=Stars" alt="" />
-                </a>
-                <p></p>
-                <!-- <p>Regularizing unseen views during optimization enables view synthesis from as few as 3 input images.</p> -->
-                <div class="bibtex" style="border-radius: 5px;">
-                  <div class="bibtex_text" style="display:none;font-size: 14px" id="mnb-abs-worldscore">
-                    
-                    @inproceedings{duan2025worldscore,
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp title={Worldscore: A unified evaluation benchmark for world generation},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp author={Duan, Haoyi and Yu, Hong-Xing and Chen, Sirui and Fei-Fei, Li and Wu, Jiajun},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp pages={27713--27724},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp year={2025}
-                      <br>
-                    }
-                  </div>
-                </div>
-              </td>
-            </tr> 
-          </tr>
-
-
-            <tr onmouseout="regnerf_stop()" onmouseover="regnerf_start()">
-              <script type="text/javascript">
-                function mnb_abs_ww() {
-                  old = document.getElementById('mnb-abs-wonderworld').style.display
-                  console.log(old)
-                  if(old == "none") {
-                    document.getElementById('mnb-abs-wonderworld').style.display = "block"
-                  } else {
-                    document.getElementById('mnb-abs-wonderworld').style.display = "none"
-                  }
-                }
-                document.getElementById('mnb-abs-wonderworld').style.display = "none"
-              </script>
-
-              <style>
-                /* Apply the shadow and background color on hover for the entire row */
-                tr.hoverable-row:hover {
-                  box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.4);  /* Light shadow only on the edges */
-                  transition: background-color 0.3s, box-shadow 0.3s;  /* Smooth transition */
-                }
-              </style>
-              <tr class="hoverable-row">
-              <td style="width:40%;vertical-align:middle">
-                <video  width=100% height=auto style="bject-fit:cover;border-radius:5px;" muted autoplay loop playsinline>
-                <source src="images/wonderworld.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-                </video>
-              </td>
-              <td class="caption" style="text-align:left;padding:20px;width:75%;vertical-align:top">
-                  <span class="papertitle">WonderWorld: Interactive 3D Scene Generation from a Single Image</span>
-                <br>
-                <a href="https://kovenyu.com/" target="_blank">Hong-Xing "Koven" Yu*</a>,
-                <strong>Haoyi Duan*</strong>,
-                <a href="https://scholar.google.com/citations?user=LQvi5XAAAAAJ&hl=en" target="_blank">Charles Herrmann</a>,
-                <br>
-                <a href="https://billf.mit.edu/" target="_blank">William T. Freeman</a>,
-                <a href="https://jiajunwu.com/" target="_blank">Jiajun Wu</a>
-                <br>
-                <em>CVPR 2025 <strong><span style="color: red;">(Highlight)</span></strong></em>
-                <br>
-                <a href="https://arxiv.org/pdf/2406.09394" target="_blank">[Paper]</a>
-                <a href="https://kovenyu.com/wonderworld/" target="_blank">[Website]</a>
-                <a href="https://x.com/Koven_Yu/status/1835769026934673595" target="_blank">[<i class="fab fa-x-twitter"></i>]</a>
-
-
-                <a href="https://github.com/KovenYu/WonderWorld" target="_blank">[Code]</a>
-                <a onclick="mnb_abs_ww()">[Bibtex]</a>
-                <a href="https://github.com/KovenYu/WonderWorld/stargazers" target="_blank">
-                  <img src="https://img.shields.io/github/stars/KovenYu/WonderWorld?style=social&amp;label=Stars" alt="" />
-                </a>
-                <p></p>
-                <!-- <p>Regularizing unseen views during optimization enables view synthesis from as few as 3 input images.</p> -->
-                <div class="bibtex" style="border-radius: 5px;">
-                  <div class="bibtex_text" style="display:none;font-size: 14px" id="mnb-abs-wonderworld">
-                    @inproceedings{yu2025wonderworld,
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp title={Wonderworld: Interactive 3d scene generation from a single image},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp author={Yu, Hong-Xing and Duan, Haoyi and Herrmann, Charles and Freeman, William T and Wu, Jiajun},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp booktitle={Proceedings of the Computer Vision and Pattern Recognition Conference},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp pages={5916--5926},
-                      <br> 
-                          &nbsp&nbsp&nbsp&nbsp year={2025},
-                      <br>
-                    }
-                  </div>
-                </div>
-              </td>
-            </tr> 
-          </tr>
-
-            <tr onmouseout="regnerf_stop()" onmouseover="regnerf_start()">
-              <script type="text/javascript">
-                function mnb_abs_sw() {
-                  old = document.getElementById('mnb-abs').style.display
-                  console.log(old)
-                  if(old == "none") {
-                    document.getElementById('mnb-abs').style.display = "block"
-                  } else {
-                    document.getElementById('mnb-abs').style.display = "none"
-                  }
-                }
-                document.getElementById('mnb-abs').style.display = "none"
-              </script>
-
-            
-              <tr class="hoverable-row">
-              <td style="width:40%;vertical-align:middle">
-                <video  width=100% height=auto style="bject-fit:cover;border-radius:5px;" muted autoplay loop playsinline>
-                <source src="images/wonderjourney.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-                </video>
-              </td>
-              <td class="caption" style="text-align:left;padding:20px;width:75%;vertical-align:top">
-                  <span class="papertitle">WonderJourney: Going from Anywhere to Everywhere</span>
-                <br>
-                <a href="https://kovenyu.com/" target="_blank">Hong-Xing "Koven" Yu</a>,
-                <strong>Haoyi Duan</strong>,
-                <a href="https://hurjunhwa.github.io/" target="_blank">Junhwa Hur</a>,
-                <a href="https://kylesargent.github.io/" target="_blank">Kyle Sargent</a>, <br>
-                <a href="https://people.csail.mit.edu/mrub/" target="_blank">Michael Rubinstein</a>,
-                <a href="https://billf.mit.edu/" target="_blank">William T. Freeman</a>,
-                <a href="https://people.csail.mit.edu/fcole/" target="_blank">Forrester Cole</a>,
-                <br>
-                <a href="https://deqings.github.io/" target="_blank">Deqing Sun</a>,
-                <a href="https://www.cs.cornell.edu/~snavely/" target="_blank">Noah Snavely</a>,
-                <a href="https://jiajunwu.com/" target="_blank">Jiajun Wu</a>,
-                <a href="https://scholar.google.com/citations?user=LQvi5XAAAAAJ&hl=en" target="_blank">Charles Herrmann</a>
-                <br>
-                <em>CVPR 2024</em>
-                <br>
-                <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Yu_WonderJourney_Going_from_Anywhere_to_Everywhere_CVPR_2024_paper.pdf" target="_blank">[Paper]</a>
-                <a href="https://kovenyu.com/wonderjourney/" target="_blank">[Website]</a>
-                <a href="https://x.com/Koven_Yu/status/1733192368508322080" target="_blank">[<i class="fab fa-x-twitter"></i>]</a>
-                <a href="https://github.com/KovenYu/WonderJourney" target="_blank">[Code]</a>
-                <a onclick="mnb_abs_sw()">[Bibtex]</a>
-                <a href="https://github.com/KovenYu/WonderJourney/stargazers" target="_blank">
-                  <img src="https://img.shields.io/github/stars/KovenYu/WonderJourney?style=social&amp;label=Stars" alt="" />
-                </a>
-                <p></p>
-                <!-- <p>Regularizing unseen views during optimization enables view synthesis from as few as 3 input images.</p> -->
-                <div class="bibtex" style="border-radius: 5px;">
-                  <div class="bibtex_text" style="display:none;font-size: 14px" id="mnb-abs">
-                    @inproceedings{yu2024wonderjourney,
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp title={Wonderjourney: Going from anywhere to everywhere},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp author={Yu, Hong-Xing and Duan, Haoyi and Hur, Junhwa and Sargent, Kyle and Rubinstein, Michael and Freeman, William T and Cole, Forrester and Sun, Deqing and Snavely, Noah and Wu, Jiajun and others},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp pages={6658--6667},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp year={2024}
-                      <br>
-                    }
-                  </div>
-                </div>
-              </td>
-            </tr> 
-          </tr>
-
-
-            <tr onmouseout="regnerf_stop()" onmouseover="regnerf_start()">
-              <script type="text/javascript">
-                function mnb_abs_dgsct() {
-                  old = document.getElementById('mnb-abs-dgsct').style.display
-                  console.log(old)
-                  if(old == "none") {
-                    document.getElementById('mnb-abs-dgsct').style.display = "block"
-                  } else {
-                    document.getElementById('mnb-abs-dgsct').style.display = "none"
-                  }
-                }
-                document.getElementById('mnb-abs-dgsct').style.display = "none"
-              </script>
-
-              <tr class="hoverable-row">
-              <td style="width:40%;vertical-align:middle">
-                <img src="images/dgsct.png" style="width:100%; height:auto; object-fit:cover;border-radius:5px;" alt="dgsct">
-              </td>
-              <td class="caption" style="text-align:left;padding:20px;width:75%;vertical-align:top">
-                  <span class="papertitle">Cross-modal Prompts: Adapting Large Pre-trained Models for Audio-Visual Downstream Tasks</span>
-                <br>
-                <strong>Haoyi Duan*</strong>,
-                <a href="https://scholar.google.com/citations?user=6kEbV3IAAAAJ" target="_blank">Yan Xia*</a>,
-                <a href="https://github.com/Themoonlightoflibai" target="_blank">Mingze Zhou</a>,
-                <a href="https://scholar.google.com.hk/citations?user=PsHyxDcAAAAJ" target="_blank">Li Tang</a>,
-                <a href="https://jiemingzhu.github.io/" target="_blank">Jieming Zhu</a>,
-                <br>
-                <a href="https://scholar.google.com.hk/citations?user=IIoFY90AAAAJ" target="_blank">Zhou Zhao</a>
-                <br>
-                <em>NeurIPS 2023</em>
-                <br>
-                <a href="https://papers.nips.cc/paper_files/paper/2023/file/af01716e08073368a7c8a62be46dba17-Paper-Conference.pdf" target="_blank">[Paper]</a>
-                <a href="https://github.com/haoyi-duan/DG-SCT" target="_blank">[Code]</a> 
-                <a onclick="mnb_abs_dgsct()">[Bibtex]</a>
-                <!-- <a href="https://neurips.cc/media/PosterPDFs/NeurIPS%202023/72602.png?t=1699521476.3931298" target="_blank">[Poster]</a> -->
-                <a href="https://github.com/haoyi-duan/DG-SCT/stargazers" target="_blank">
-                  <img src="https://img.shields.io/github/stars/haoyi-duan/DG-SCT?style=social&amp;label=Stars" alt=""/>
-                </a>
-                <p></p>
-                <!-- <p>Regularizing unseen views during optimization enables view synthesis from as few as 3 input images.</p> -->
-                <div class="bibtex" style="border-radius: 5px;">
-                  <div class="bibtex_text" style="display:none;font-size: 14px;" id="mnb-abs-dgsct">
-                    @inproceedings{duan2023cross,
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp title={Cross-modal Prompts: Adapting Large Pre-trained Models for Audio-Visual Downstream Tasks},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp author={Duan, Haoyi and Xia, Yan and Zhou, Mingze and Tang, Li and Zhu, Jieming and Zhao, Zhou},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp booktitle={Thirty-seventh Conference on Neural Information Processing Systems},
-                      <br>
-                          &nbsp&nbsp&nbsp&nbsp year={2023}
-                      <br>
-                    }
-                  </div>
-                </div>
-              </td>
-            </tr> 
-            </tr>
-    </div>
-
-    <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
-      <tr>
-        <td>
-          <h2>Teaching 🧑‍🎓</h2>
-          
-          <tr class="hoverable-row">
-            <td style="width:30%;vertical-align:middle">
-              <a href="https://cs224r.stanford.edu/spring_2025/" target="_blank">
-                <img src="images/cs224r.png" style="width:100%; height:auto; object-fit:cover;border-radius:5px;" alt="dgsct">
-              </a>
-            </td>
-            <td class="caption" style="text-align:left;padding:20px;width:75%;vertical-align:top">
-                <span class="papertitle">Deep Reinforcement Learning (CS224R)</span>
-              <br>
-              <span class="caption">Teaching Assistant for Spring 2025</span>
-              <br>
-              <em>Stanford University</em>
-              <p></p>
-            </td>
-          </tr> 
-          </tr>
-
-          <tr class="hoverable-row">
-            <td style="width:30%;vertical-align:middle">
-              <a href="https://gfxcourses.stanford.edu/cs248a/winter25/courseinfo" target="_blank">
-                <img src="images/cs248a.png" style="width:100%; height:auto; object-fit:cover;border-radius:5px;" alt="dgsct">
-              </a>
-            </td>
-            <td class="caption" style="text-align:left;padding:20px;width:75%;vertical-align:top">
-                <span class="papertitle">Computer Graphics: Rendering, Geometry, and Image Manipulation (CS248A)</span>
-              <br>
-              <span class="caption">Teaching Assistant for Winter 2025</span>
-              <br>
-              <em>Stanford University</em>
-              <p></p>
-            </td>
-          </tr> 
-          </tr>
-
-        </td>
-      </tr>
-    </tbody></table>
-
-
-    <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
-      <tr>
-        <td>
-          <h2>Academic Activities 📚</h2>
-        </td>
-      </tr>
-    </tbody></table>
-    <table width="100%" align="center" border="0" cellpadding="20"><tbody>
-      <tr>
-        <td style="padding-left:20px;padding-right:20px;width:20%;vertical-align:middle"><img src="images/academic.svg" width="100%"></td>
-        <td width="80%" valign="center">
-          <span class="papertitle">Conference Reviewer</span>
-          <br>
-          <span class="caption">ICLR (2025, 2026, 2027), NeurIPS (2026), NeurIPS D&B (2025), ICCV (2025), CVPR (2027), CVPR Workshop VisCon (2025), ICML (2027), RSS (2027) </span>
-        </td>
-      </tr>
-    </tbody></table>
-
-
-            <!-- <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
-              <tr>
-                <td>
-                  <h2>Experience 🏛️</h2>
-                </td>
-              </tr>
-            </tbody></table>
-            <table width="100%" align="center" border="0" cellpadding="20"><tbody>
-              <tr>
-                <td style="padding-left:20px;padding-right:20px;width:20%;vertical-align:middle"><img src="images/SU_Seal_Red.png" width="100%"></td>
-                <td width="80%" valign="center">
-                  <span class="papertitle">Stanford University</span>
-                  <br>
-                  <span class="caption">2023 - Present, California, USA</span>
-                  <br>
-                  <br>
-                  <span class="caption">M.S. in Electrical Engineering</span>
-                  <br>
-                  <span class="caption">Advisor: Prof.</span> <a href="http://jiajunwu.com" target="_blank">Jiajun Wu</a>
-                </td>
-              </tr>
-              <tr>
-                <td style="padding-left:20px;padding-right:20px;width:20%;vertical-align:middle"><img src="images/zju.png" width="100%"></td>
-                <td width="80%" valign="center">
-                  <span class="papertitle">Zhejiang University</span>
-                  <br>
-                  <span class="caption">2019 - 2023, Zhejiang, China</span>
-                  <br>
-                  <br>
-                  <span class="caption">B.Eng. in Computer Science</span>
-                  <br>
-                  <span class="caption">GPA: 3.97/4.0 (91.38/100)</span>
-                  <br>
-                  <span class="caption">Major GPA: 3.99/4.0 (93.17/100)</span>
-                  <br>
-                  <span class="caption">Advisor: Prof.</span> <a href="https://scholar.google.com.hk/citations?user=IIoFY90AAAAJ" target="_blank">Zhou Zhao</a>
-                </td>
-              </tr>
-            </tbody></table> -->
-
-            <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20"><tbody>
-              <tr>
-                <td>
-                  <h2>Honors & Awards 🏆</h2>
-                  <ul style="list-style-type: circle;">
-                  <li><span class="caption">Gordon Wu Fellowship, Princeton University, 2026</span></li>
-                  <!-- <li><span class="caption">Zhejiang Provincial Outstanding Graduate, 2023</span></li>
-                  <li><span class="caption">Outstanding Graduate of Zhejiang University, 2023</span></li>
-                  <li><span class="caption">Outstanding Graduation Thesis of Zhejiang University, 2023</span></li> -->
-                  <li><span class="caption">National Scholarship, Ministry of Education of P.R.China, 2022 (top 0.2% nationwide)</span></li>
-                  <!-- <li><span class="caption">First-Class Scholarship, Zhejiang University, 2022 (top 3%)</span></li>
-                  <li><span class="caption">First-Class Scholarship, Zhejiang University, 2021 (top 3%)</span></li>
-                  <li><span class="caption">First-Class Scholarship, Zhejiang University, 2020 (top 3%)</span></li> -->
-                </ul>
-                </td>
-              </tr>
-            </tbody></table>
-                
-
-          </tbody></table>
-          <!-- <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <td style="padding:0px">
-                <br>
-                <p style="text-align:left;font-size:small;">
-                  © Copyright 2024 Haoyi Duan. 
-                  Last updated: March 2024.
-                </p>
-              </td>
-            </tr>
-          </tbody></table> -->
-        </td>
-      </tr>
-    </table>
-
-
-    <footer class="fixed-bottom">
-      <div class="container mt-0">
-        © Copyright 2024 Haoyi Duan. Last updated: September 2026.
+<script src="data.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const photos = ["images/profile1.jpg", "images/profile2.jpg"]; // current photo + yellow-stole photo
+  $("photo").innerHTML = photos.map((src, i) => `<img src="${src}" alt="" class="${i ? "" : "on"}">`).join("");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let k = 0; const imgs = $("photo").children;
+    setInterval(() => { imgs[k].classList.remove("on"); k = (k + 1) % imgs.length; imgs[k].classList.add("on"); }, 7000);
+  }
+  $("name").textContent = SITE.name;
+  $("cname").textContent = SITE.cname;
+  $("role").textContent = `${SITE.role}, ${SITE.affiliation}`;
+  $("email").textContent = SITE.email;
+  $("bio").innerHTML = SITE.bio;
+  $("links").innerHTML = SITE.links.map(l => `<a href="${l.url}" target="_blank"><i class="${l.icon}"></i>${l.label}</a>`).join("") +
+    `<button type="button" class="cv" aria-describedby="cv-tip" onclick="this.classList.toggle('show')" onblur="this.classList.remove('show')">` +
+    `<i class="fa-regular fa-file-lines"></i>CV<span class="tip" id="cv-tip" role="tooltip">If you are interested, email me for access.</span></button>`;
+  // one rich entry (thumbnail video + text); used by Selected Publications
+  const linkHtml = (p) => LINK_ORDER.filter(k => p.links[k]).map(k =>
+    `<a href="${p.links[k]}" target="_blank"${k === "Thread" ? ' aria-label="X thread"' : ""}>${k === "Thread" ? '<i class="fa-brands fa-x-twitter"></i>' : k}</a>`).join("");
+  const richItem = (p) => `
+    <div class="pub">
+      ${renderMedia(p, "thumb")}
+      <div>
+        <div class="title">${p.title}</div>
+        <div class="authors">${(p.allAuthors ? renderAuthors(p.authors) : renderAuthorsCompact(p.authors))}</div>
+        <div class="venue">${p.venue}${p.extra ? ` · ${p.extra}` : ""}${p.award ? ` <span class="award">${p.award}</span>` : ""}</div>
+        <div class="actions">
+          ${linkHtml(p)}
+          ${p.bibtex ? `<button onclick="this.closest('.pub').querySelector('pre').classList.toggle('open')">Bibtex</button>` : ""}
+          ${p.repo ? `<a class="stars" href="https://github.com/${p.repo}/stargazers" target="_blank"><img src="https://img.shields.io/github/stars/${p.repo}?style=social&label=Stars" alt="GitHub stars"></a>` : ""}
+        </div>
+        ${p.bibtex ? `<pre>${p.bibtex}</pre>` : ""}
       </div>
-    </footer>
+    </div>`;
+  $("publist").innerHTML = SELECTED.map(richItem).join("");
+  // ---- All view ----
+  // grouped by year, newest first
+  const years = [...new Set(PUBS_BY_DATE.map(p => p.year))];
+  $("puball").innerHTML = years.map(y => `<div class="group">${y}</div>` +
+    PUBS_BY_DATE.filter(p => p.year === y).map(richItem).join("")).join("");
+  // ---- Topic view ----
+  $("pubtopic").innerHTML = TOPICS.map(t => `<div class="group">${t.label}</div>` +
+    PUBS_BY_DATE.filter(p => t.ids.includes(p.id)).map(richItem).join("")).join("");
+  $("scholar").href = SITE.scholar;
 
-    <script>
-      let slideIndex = 0;
-      showSlides();
-      
-      function showSlides() {
-        let i;
-        let slides = document.getElementsByClassName("mySlides");
-        for (i = 0; i < slides.length; i++) {
-          slides[i].style.display = "none";
-        }
-        slideIndex++;
-        if (slideIndex > slides.length) {slideIndex = 1}
-        slides[slideIndex-1].style.display = "block";
-        setTimeout(showSlides, 4000); // Change image every 4 seconds
-      }
-    </script>  
-
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <script src="assets/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/mdbootstrap@4.20.0/js/mdb.min.js" integrity="sha256-NdbiivsvWt7VYCt6hYNT3h/th9vSTL4EDWeGs5SN3DA=" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script>
-    <script defer src="assets/js/masonry.js" type="text/javascript"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script>
-    <script type="text/javascript">
-        window.MathJax = {
-            tex: {
-                tags: "ams"
-            }
-        };
-    </script>
-    <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js"></script>
-    <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-    <script type="text/javascript">
-        function progressBarSetup() {
-            "max"in document.createElement("progress") ? (initializeProgressElement(),
-            $(document).on("scroll", function() {
-                progressBar.attr({
-                    value: getCurrentScrollPosition()
-                })
-            }),
-            $(window).on("resize", initializeProgressElement)) : (resizeProgressBar(),
-            $(document).on("scroll", resizeProgressBar),
-            $(window).on("resize", resizeProgressBar))
-        }
-        function getCurrentScrollPosition() {
-            return $(window).scrollTop()
-        }
-        function initializeProgressElement() {
-            let e = $("#navbar").outerHeight(!0);
-            $("body").css({
-                "padding-top": e
-            }),
-            $("progress-container").css({
-                "padding-top": e
-            }),
-            progressBar.css({
-                top: e
-            }),
-            progressBar.attr({
-                max: getDistanceToScroll(),
-                value: getCurrentScrollPosition()
-            })
-        }
-        function getDistanceToScroll() {
-            return $(document).height() - $(window).height()
-        }
-        function resizeProgressBar() {
-            progressBar.css({
-                width: getWidthPercentage() + "%"
-            })
-        }
-        function getWidthPercentage() {
-            return getCurrentScrollPosition() / getDistanceToScroll() * 100
-        }
-        const progressBar = $("#progress");
-        window.onload = function() {
-            setTimeout(progressBarSetup, 50)
-        }
-        ;
-    </script>
-    <script>
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            document.querySelector(targetId).scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        });
+  const showView = (v, fromClick) => {
+    document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
+    $("publist").hidden = v !== "selected";
+    $("puball").hidden = v !== "all";
+    $("pubtopic").hidden = v !== "topic";
+    // only the visible view plays its videos
+    document.querySelectorAll("#publist video, #puball video, #pubtopic video").forEach(el => {
+      if (el.closest("[hidden]")) el.pause(); else el.play().catch(() => {});
     });
-    </script>
-    <script src="assets/js/theme-switcher.js"></script>
-  </body>
+    if (fromClick) history.replaceState(null, "", v === "selected" ? "#pubs" : `#pubs-${v}`); // shareable link to each view
+  };
+  document.querySelector(".seg").onclick = (e) => e.target.dataset.view && showView(e.target.dataset.view, true);
+  showView({ "#pubs-all": "all", "#pubs-topic": "topic" }[location.hash] || "selected");
+
+  $("explist").innerHTML = EXPERIENCE.map(e => `
+    <div class="exp-item">
+      <img class="exp-logo${e.logoDark ? " has-dark" : ""}" src="${e.logo}" alt="${e.org}">
+      ${e.logoDark ? `<img class="exp-logo dark" src="${e.logoDark}" alt="${e.org}">` : ""}
+      <div class="exp-body">
+        <div class="exp-top">
+          <div class="exp-role"><strong>${e.org}</strong> &middot; ${e.role}</div>
+          <div class="exp-when">${[e.place, e.time].filter(Boolean).join(" &middot; ")}</div>
+        </div>
+        <div class="exp-meta">${e.focus}</div>
+      </div>
+    </div>`).join("");
+  $("teachlist").innerHTML = TEACHING.map(t => `
+    <div class="row"><div><a href="${t.url}" target="_blank">${t.course}</a><div class="sub">Teaching Assistant, ${t.school}</div></div>
+    <div class="when">${t.term}</div></div>`).join("");
+  $("service").textContent = SERVICE;
+  $("awardlist").innerHTML = AWARDS.map(a => `<div class="row"><div>${a.name}</div><div class="when">${a.year}</div></div>`).join("");
+
+  const root = document.documentElement, btn = $("theme");
+  const setTheme = (t) => { root.dataset.theme = t; btn.innerHTML = `<i class="fa-solid fa-${t === "dark" ? "sun" : "moon"}"></i>`; localStorage.theme = t; };
+  setTheme(localStorage.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  btn.onclick = () => {
+    root.classList.add("theme-fade");
+    setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    clearTimeout(btn._fade); btn._fade = setTimeout(() => root.classList.remove("theme-fade"), 600);
+  };
+</script>
+</body>
 </html>
