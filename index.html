@@ -64,11 +64,8 @@
   #theme { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 15px; }
 
   header { display: flex; gap: 36px; align-items: center; padding: 56px 0 24px; }
-  /* two photos cross-fading every 7s */
   .avatar { position: relative; width: 168px; height: 168px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--tag); }
-  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%;
-                opacity: 0; transition: opacity 1.6s ease; }
-  .avatar img.on { opacity: 1; }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
   h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.2; text-wrap: balance; }
   h1 { font-size: var(--text-h1); margin: 0 0 4px; letter-spacing: -.025em; }
   .role { color: var(--muted); margin: 0 0 14px; }
@@ -232,12 +229,7 @@
 <script src="data.js"></script>
 <script>
   const $ = (id) => document.getElementById(id);
-  const photos = ["images/profile1.jpg", "images/profile2.jpg"]; // current photo + yellow-stole photo
-  $("photo").innerHTML = photos.map((src, i) => `<img src="${src}" alt="" class="${i ? "" : "on"}">`).join("");
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    let k = 0; const imgs = $("photo").children;
-    setInterval(() => { imgs[k].classList.remove("on"); k = (k + 1) % imgs.length; imgs[k].classList.add("on"); }, 7000);
-  }
+  $("photo").innerHTML = `<img src="images/profile2.jpg" alt="">`; // yellow-stole photo
   $("name").textContent = SITE.name;
   $("role").textContent = `${SITE.role}, ${SITE.affiliation}`;
   $("email").textContent = SITE.email;
