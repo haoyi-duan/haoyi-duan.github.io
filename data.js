@@ -1,7 +1,6 @@
 // Shared content for all template previews. Edit once, all templates update.
 const SITE = {
   name: "Haoyi Duan",
-  cname: "段皞一",
   role: "Ph.D. Student in Computer Science",
   affiliation: "Princeton University",
   email: "haoyiduan [at] princeton [dot] edu",
