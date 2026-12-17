@@ -156,32 +156,32 @@ PUBS.push(
     media: "images/worldoracle.mp4", // teaser cut from the project page's AgiBot / YAM / human-hand evaluation clips
   },
   {
-    id: "videogenagent", date: "2026-09-21", year: 2026, selected: true, type: "preprint", allAuthors: true, tags: ["video"],
+    id: "videogenagent", date: "2026-09-21", year: 2026, selected: true, type: "conference", allAuthors: true, tags: ["video"],
     title: "VideoGen-Agent: Reinforcing Video Generation Agents",
     authors: names("Binxu Li, Haoyi Duan, Yuhui Zhang, Yaohui Zhang, Zihao Lin, Kaituo Feng, Hui Yuan, Suozhi Huang, Xiangyi Li, Yu Li, Chunyuan Li, Mengdi Wang, Shilong Liu"),
-    venue: "arXiv 2026",
+    venue: "ICLR 2027",
     links: { Paper: "https://arxiv.org/abs/2609.24997", Website: "https://andyca111.github.io/VideoGen_Agent/",
              Thread: "https://x.com/HuggingPapers/status/2102556409929801872" }, // code: "coming soon"
     media: "images/videogen_agent.mp4", // teaser from the project page demos: Multi-Entity Identity + Physics Simulation (Seedance baselines vs. agent)
-    bibtex: `@article{li2026videogen,
+    bibtex: `@inproceedings{li2026videogen,
   title={VideoGen-Agent: Reinforcing Video Generation Agents},
   author={Li, Binxu and Duan, Haoyi and Zhang, Yuhui and Zhang, Yaohui and Lin, Zihao and Feng, Kaituo and Yuan, Hui and Huang, Suozhi and Li, Xiangyi and Li, Yu and Li, Chunyuan and Wang, Mengdi and Liu, Shilong},
-  journal={arXiv preprint arXiv:2609.24997},
-  year={2026}
+  booktitle={The Fifteenth International Conference on Learning Representations},
+  year={2027}
 }`,
   },
   {
-    id: "plotground", date: "2026-10-05", year: 2026, type: "preprint", tags: ["multimodal"],
+    id: "plotground", date: "2026-10-05", year: 2026, type: "conference", tags: ["multimodal"],
     title: "PlotGround: Grounding Plot Digitization in Real Scientific Figures and Their Source Data",
     authors: names("Yaohui Zhang, Binxu Li, Haoyi Duan, Jiacheng Miao, Yixin Wang, Xinran Du, Chenyue Li, Shilong Liu, Kevin Wu, James Zou", 3), // first 3 equal contribution
-    venue: "arXiv 2026", links: { Paper: "https://arxiv.org/abs/2610.06825", Website: "https://www.staging.gxl.ai/blog/plotground/",
+    venue: "ICLR 2027", links: { Paper: "https://arxiv.org/abs/2610.06825", Website: "https://www.staging.gxl.ai/blog/plotground/",
              Thread: "https://x.com/yaohuiz3/status/2112279624868941831" },
     media: "images/plotground.png", fit: "contain",
-    bibtex: `@article{zhang2026plotground,
+    bibtex: `@inproceedings{zhang2026plotground,
   title={PlotGround: Grounding Plot Digitization in Real Scientific Figures and Their Source Data},
   author={Zhang, Yaohui and Li, Binxu and Duan, Haoyi and Miao, Jiacheng and Wang, Yixin and Du, Xinran and Li, Chenyue and Liu, Shilong and Wu, Kevin and Zou, James},
-  journal={arXiv preprint arXiv:2610.06825},
-  year={2026}
+  booktitle={The Fifteenth International Conference on Learning Representations},
+  year={2027}
 }`,
   },
   {
@@ -202,18 +202,18 @@ PUBS.push(
     media: "images/hynomas.mp4"
   },
   {
-    id: "worldarena2", date: "2026-05-18", year: 2026, type: "preprint", tags: ["benchmark"],
+    id: "worldarena2", date: "2026-05-18", year: 2026, type: "conference", tags: ["benchmark"],
     title: "WorldArena 2.0: Extending Embodied World Model Benchmarking on Modality, Functionality and Platform",
     authors: names("Zhuohang Li, Yiding Ma, Yu Shang, Lei Jin, Shengyuan Wang, Jianjie Fang, Zhaolu Wang, Xvyuan Liu, Yinzhou Tang, Xin Jin, Ziyou Wang, Weikang Su, Xin Zhang, Haisheng Su, Weizhen He, Wei Wu, Haoyi Duan, Gordon Wetzstein, Xihui Liu, Dhruv Shah, Zhaoxiang Zhang, Zhibo Chen, Jun Zhu, Yonghong Tian, Tat-Seng Chua, Xin Wang, Wenwu Zhu, Chen Gao, Yong Li"),
-    venue: "arXiv 2026", links: { Paper: "https://arxiv.org/abs/2605.17912", Website: "https://world-arena.ai/",
+    venue: "ICLR 2027", links: { Paper: "https://arxiv.org/abs/2605.17912", Website: "https://world-arena.ai/",
              Code: "https://github.com/WorldArena2/WorldArena-2.0" },
     repo: "WorldArena2/WorldArena-2.0",
     media: "images/worldarena2.jpg",
-    bibtex: `@article{li2026worldarena,
+    bibtex: `@inproceedings{li2026worldarena,
   title={WorldArena 2.0: Extending Embodied World Model Benchmarking on Modality, Functionality and Platform},
   author={Li, Zhuohang and Ma, Yiding and Shang, Yu and Jin, Lei and Wang, Shengyuan and Fang, Jianjie and Wang, Zhaolu and Liu, Xvyuan and Tang, Yinzhou and Jin, Xin and Wang, Ziyou and Su, Weikang and Zhang, Xin and Su, Haisheng and He, Weizhen and Wu, Wei and Duan, Haoyi and Wetzstein, Gordon and Liu, Xihui and Shah, Dhruv and Zhang, Zhaoxiang and Chen, Zhibo and Zhu, Jun and Tian, Yonghong and Chua, Tat-Seng and Wang, Xin and Zhu, Wenwu and Gao, Chen and Li, Yong},
-  journal={arXiv preprint arXiv:2605.17912},
-  year={2026}
+  booktitle={The Fifteenth International Conference on Learning Representations},
+  year={2027}
 }`,
   },
   {
